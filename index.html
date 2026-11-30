@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Growth Audit — Ancestry</title>
+<link rel="icon" href="img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  /* ---- Ancestry, extracted from their live screens ---- */
+  --an-bg:#F6F3F0; --an-card:#FFFFFF; --an-card2:#F5F5F5;
+  --an-ink:#141414; --an-txt:#3A3936; --an-muted:#76736E;
+  --an-blue:#3A7DA2; --an-blue2:#117FA6; --an-link:#2E7EA6; --an-sky:#8FD0F0;
+  --an-input:#E9E7E4; --an-inputline:#8E8C88; --an-tile:#C3C1C0;
+  --an-dis:#E2DFDD; --an-dis-t:#A6A4A2;
+  --an-green:#4A8624; --an-col:#E6EFE7; --an-leaf:#9CBE30;
+  --an-tour1:#D0DDCC; --an-tour2:#DFEADF; --an-mint:#E4EEE7;
+  --an-sel:#E8F1F6;
+  --r-ctl:22px; --r-media:12px;
+  /* ---- the report shell, in Ancestry's own palette ---- */
+  --bg:#F6F3F0; --bg2:#FFFFFF; --surf:#FFFFFF;
+  --hair:rgba(31,31,31,.09); --hair2:rgba(31,31,31,.16);
+  --ink:#1C1C1B; --ink2:#4A4845; --ink3:#8A8783;
+  --accent:#3A7DA2; --accent-lift:#2C6A8D;
+  --panel:#FFFFFF; --panel-ink:#151515; --panel-muted:#625F5B; --panel-line:#ECE9E5;
+  --accent-ink:#245C7B;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font:inherit}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 20px}}
+
+/* ============ top bar ============ */
+.nav{position:sticky;top:0;z-index:70;background:rgba(246,243,240,.86);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--hair)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;gap:18px}
+@media(max-width:700px){.nav-in{padding:0 20px;gap:12px}}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.nav-brand .mk{width:26px;height:26px;flex:none;display:block;border-radius:6px;overflow:hidden}
+.nav-brand .mk img{width:26px;height:26px;display:block}
+.nav-brand span{color:var(--ink2);font-weight:500}
+.nav-brand b{color:var(--ink);font-weight:600}
+.nav-links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav-links button{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink3);transition:.16s}
+.nav-links button:hover{color:var(--ink)}
+.nav-links button.on{color:var(--ink);background:#fff;box-shadow:0 1px 4px rgba(31,31,31,.08)}
+@media(max-width:640px){.nav-brand span{display:none}}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ============ hero ============ */
+.hero{padding:104px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-340px;left:50%;transform:translateX(-50%);
+  width:1100px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(58,125,162,.14),transparent 72%)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(40% 50% at 8% 20%,rgba(176,206,168,.42),transparent 70%),
+   radial-gradient(38% 45% at 92% 18%,rgba(156,190,48,.16),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-lift);margin-bottom:26px}
+.hero h1{font-size:76px;line-height:.98;font-weight:700;letter-spacing:-.045em;margin:0 0 24px}
+@media(max-width:820px){.hero h1{font-size:50px}.hero{padding-top:70px}}
+.hero .lede{font-size:20px;line-height:1.5;font-weight:400;color:var(--ink2);max-width:600px;margin:0 auto;letter-spacing:-.012em}
+@media(max-width:820px){.hero .lede{font-size:17px}}
+.hero .meta{margin-top:30px;font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.hero .meta b{color:var(--ink2);font-weight:600}
+
+.stats{display:flex;justify-content:center;gap:0;margin:70px auto 0;max-width:760px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stat{flex:1;padding:26px 14px;text-align:center;border-left:1px solid var(--hair)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.35}
+@media(max-width:700px){.stat b{font-size:19px}.stat{padding:18px 8px}}
+
+.fb{max-width:760px;margin:0 auto;padding:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+@media(max-width:700px){.fb{grid-template-columns:1fr;gap:20px;padding-top:24px}}
+.fb-k{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink3);text-align:center;margin-bottom:-6px}
+.fb-i{display:flex;gap:12px;align-items:flex-start}
+.fb-i .tick{width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:rgba(58,125,162,.14);
+  display:grid;place-items:center}
+.fb-i .tick svg{width:10px;height:10px;stroke:var(--accent-lift);stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.fb-i p{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
+.fb-i p b{color:var(--ink);font-weight:700}
+
+.sec{padding:96px 0}
+.sec-k{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.sec h2{font-size:38px;line-height:1.14;font-weight:700;letter-spacing:-.035em;margin:0 0 20px;max-width:680px}
+@media(max-width:820px){.sec h2{font-size:29px}.sec{padding:64px 0}}
+.sec p.body{font-size:17px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 18px;letter-spacing:-.008em}
+.sec p.body b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--hair);margin:0}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:820px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surf);border:1px solid var(--hair);box-shadow:0 2px 10px rgba(31,31,31,.04);border-radius:16px;padding:24px 26px}
+.note h4{font-size:15px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.note p{font-size:14px;line-height:1.6;color:var(--ink2);margin:0}
+
+.ideas{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid var(--hair)}
+.idea{display:grid;grid-template-columns:52px 1fr 180px;gap:26px;align-items:start;
+  padding:30px 4px;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:.18s}
+.idea:hover{background:rgba(255,255,255,.7)}
+@media(max-width:780px){.idea{grid-template-columns:38px 1fr;gap:16px}}
+.idea .no{font-size:13px;font-weight:700;color:var(--ink3);padding-top:4px;letter-spacing:.02em}
+.idea h3{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.024em;margin:0 0 7px}
+@media(max-width:820px){.idea h3{font-size:18px}}
+.idea p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:540px}
+.idea .out{text-align:right;padding-top:3px}
+@media(max-width:780px){.idea .out{grid-column:2;text-align:left;padding-top:12px}}
+.idea .out b{display:block;font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--accent-lift);white-space:nowrap}
+.idea .out span{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.idea .seeit{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;
+  font-weight:600;color:var(--accent-lift)}
+.idea .seeit svg{width:12px;height:12px}
+
+.band{background:var(--surf);border:1px solid var(--hair);border-radius:28px;box-shadow:0 2px 10px rgba(31,31,31,.04);padding:40px 44px;margin-top:44px;
+  display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+@media(max-width:700px){.band{padding:28px 24px;gap:22px}}
+.band .lab{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.band .txt{flex:1;min-width:240px}
+.band .txt p{font-size:15.5px;line-height:1.6;color:var(--ink2);margin:0}
+.band .nums{display:flex;gap:34px}
+.band .nums div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.035em;color:var(--accent-lift)}
+.band .nums div span{display:block;font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.04em;
+  text-transform:uppercase;font-weight:600}
+
+.cta-row{display:flex;justify-content:center;margin-top:52px;align-items:center;gap:22px;flex-wrap:wrap}
+.bigbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;padding:15px 26px;border-radius:30px;transition:.16s}
+.bigbtn:hover{filter:brightness(1.1)}
+.bigbtn svg{width:15px;height:15px}
+
+.foot{border-top:1px solid var(--hair);padding:36px 0 70px;font-size:12.5px;line-height:1.6;color:var(--ink3)}
+
+/* ============ prototype stage ============ */
+.stage{display:grid;grid-template-columns:minmax(440px,1fr) minmax(400px,470px);gap:0;
+  align-items:start;min-height:calc(100vh - 58px)}
+@media(max-width:1080px){.stage{grid-template-columns:1fr}}
+.phonecol{padding:34px 24px 46px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.panelcol{border-left:1px solid var(--hair);background:var(--panel);color:var(--panel-ink);
+  min-height:calc(100vh - 58px);position:sticky;top:58px;max-height:calc(100vh - 58px);overflow-y:auto}
+@media(max-width:1080px){.panelcol{position:static;max-height:none;border-left:none;border-top:1px solid var(--hair)}}
+
+.phone{position:relative;width:390px;height:844px;flex:none;background:#000;border:11px solid #000;
+  border-radius:46px;box-shadow:0 0 0 1.5px #D9D5D0,0 34px 70px -22px rgba(31,31,31,.35)}
+.phone-in{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--an-bg);color-scheme:only light}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;
+  border-radius:16px;z-index:60;pointer-events:none}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:55;pointer-events:none;display:flex;
+  align-items:center;justify-content:space-between;padding:14px 28px 0 34px;font:600 15px/1 'Inter',sans-serif;color:#111;transition:color .3s}
+.sbar.light{color:#fff}
+.sbar .glyphs{display:flex;gap:5px;align-items:center}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;
+  border-radius:3px;background:#111;z-index:56;pointer-events:none;transition:background .3s}
+.homebar.light{background:rgba(255,255,255,.9)}
+.screenwrap{position:absolute;inset:0;overflow:hidden;background:var(--an-bg)}
+
+/* ============ phone screens — Ancestry's system, all prefixed scr-/an- ============ */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--an-bg);color:var(--an-ink);
+  font-family:'Inter',-apple-system,sans-serif;
+  transform:translateX(100%);transition:transform .36s cubic-bezier(.32,.72,0,1);z-index:10;will-change:transform}
+.scr.is-active{transform:translateX(0);z-index:20}
+.scr.is-past{transform:translateX(-24%)}
+.scr.sheet{transform:translateY(100%)}
+.scr.sheet.is-active{transform:translateY(0);z-index:30}
+.scr.nofx{transition:none}
+.scr-top{flex:none;padding:56px 16px 0;position:relative;z-index:2}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 16px;scrollbar-width:none;position:relative;z-index:2}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-body.dock{display:flex;flex-direction:column}
+.scr-foot{flex:none;padding:12px 16px 30px;position:relative;z-index:2}
+
+.an-h{font-size:28px;line-height:1.18;font-weight:700;letter-spacing:-.02em;color:var(--an-ink);margin:24px 0 0}
+.an-sub{font-size:14.5px;line-height:1.4;color:var(--an-txt);margin:6px 0 0}
+.an-btn{display:block;width:100%;height:44px;border-radius:var(--r-ctl);background:var(--an-blue);color:#fff;
+  font:600 14.5px/1 'Inter',sans-serif;transition:filter .15s}
+.an-btn:hover{filter:brightness(1.07)}
+.an-btn[disabled]{background:var(--an-dis);color:var(--an-dis-t);cursor:default}
+.an-btn.tour{background:var(--an-blue2)}
+.an-btn.black{background:#000;display:flex;align-items:center;justify-content:center;gap:8px}
+.an-btn.black svg{width:16px;height:16px}
+.an-link{display:block;width:100%;text-align:center;font:600 14px/1 'Inter',sans-serif;color:var(--an-link);padding:12px 0 0}
+.an-back{width:42px;height:42px;border-radius:50%;background:#FBF8F5;border:1px solid #DDD8D2;display:grid;place-items:center;color:#222;
+  box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.an-back svg{width:18px;height:18px}
+.an-topnav{display:flex;align-items:center;justify-content:space-between}
+.an-pillbtn{height:42px;border-radius:21px;background:#FBF8F5;border:1px solid #DDD8D2;display:flex;align-items:center;gap:7px;padding:0 14px;
+  font:600 14px/1 'Inter',sans-serif;color:var(--an-ink)}
+.an-pillbtn svg{width:18px;height:18px}
+.an-pillbtn.lang{color:var(--an-link)}
+
+/* welcome */
+.scr--welcome{background:#2D2D2D}
+.an-wimg{position:absolute;left:0;right:0;top:30px;z-index:0;pointer-events:none}
+.an-wimg img{display:block;width:100%;height:auto}
+.an-wimg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(45,45,45,0),#2D2D2D)}
+.scr--welcome .scr-foot{padding-bottom:26px}
+.an-wbtn{display:block;width:100%;height:44px;border-radius:var(--r-ctl);background:#fff;color:#1A1A1A;font:600 14px/1 'Inter',sans-serif}
+.an-wbtn.ghost{background:rgba(255,255,255,.26);color:#fff;margin-top:14px;backdrop-filter:blur(6px)}
+.an-wlang{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:20px;font:600 14px/1 'Inter',sans-serif;color:var(--an-sky)}
+.an-wlang svg{width:18px;height:18px}
+
+/* goal tiles — their outlined rows */
+.an-tiles{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.an-tile{display:block;width:100%;text-align:left;height:48px;padding:0 15px;border:1px solid var(--an-tile);border-radius:8px;
+  background:transparent;font:400 14.5px/1 'Inter',sans-serif;color:var(--an-ink);transition:.15s}
+.an-tile.on{border:2px solid var(--an-blue);background:var(--an-sel);padding:0 14px;font-weight:600}
+
+/* tour carousel */
+.scr--tour{background:linear-gradient(180deg,var(--an-tour1) 0%,var(--an-tour2) 45%,var(--an-bg) 92%)}
+.an-tour-k{font-size:14px;color:var(--an-muted);text-align:center;margin-top:52px}
+.an-tour-h{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.012em;text-align:center;color:#222;margin:8px 10px 0;min-height:82px}
+.an-tour-img{display:block;width:calc(100% + 32px);margin:28px -16px 0;height:auto;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.an-dots{display:flex;gap:8px;justify-content:center;margin-top:auto;padding:30px 0 8px}
+.an-dots i{width:7px;height:7px;border-radius:50%;background:#A7A9A5;transition:.2s}
+.an-dots i.on{background:#262626}
+
+/* grandparent search */
+.scr--search .an-shead{position:relative;background:var(--an-mint);margin:0 -16px;padding:56px 16px 18px;overflow:hidden}
+.an-shead img{position:absolute;right:0;top:20px;width:206px;height:auto;display:block}
+.an-shead h2{position:relative;font-size:22px;line-height:1.24;font-weight:600;letter-spacing:-.01em;margin-top:118px;max-width:200px;color:#1C1C1C}
+.an-shead p{position:relative;font-size:13.5px;line-height:1.4;color:#2C2C2C;margin-top:6px;max-width:330px}
+.an-scard{background:var(--an-card2);border-radius:10px;margin-top:-2px;padding:10px 9px 12px;box-shadow:0 1px 4px rgba(0,0,0,.08);position:relative}
+.an-radios{border:1px solid #CFCDC9;border-radius:8px;overflow:hidden;background:var(--an-card2)}
+.an-radio{display:flex;align-items:center;gap:14px;width:100%;height:58px;padding:0 14px;text-align:left;font:400 14px/1 'Inter',sans-serif;color:var(--an-ink)}
+.an-radio+.an-radio{border-top:1px solid #DDDBD7}
+.an-radio .c{width:20px;height:20px;border-radius:50%;border:1.5px solid #6E6C69;flex:none;display:grid;place-items:center}
+.an-radio .c i{width:10px;height:10px;border-radius:50%;background:var(--an-blue);opacity:0}
+.an-radio.on .c{border-color:var(--an-blue)} .an-radio.on .c i{opacity:1}
+.an-radio img{width:34px;height:34px;display:block;border-radius:50%}
+.an-flab{display:block;font:600 12.5px/1 'Inter',sans-serif;color:#222;margin:14px 0 6px}
+.an-input{display:block;width:100%;height:38px;border:none;border-bottom:1px solid var(--an-inputline);border-radius:4px 4px 0 0;
+  background:var(--an-input);padding:0 9px;font-size:14px;color:var(--an-ink);outline:none;appearance:none;-webkit-appearance:none}
+.an-input:focus{border-bottom:2px solid var(--an-blue)}
+.an-selwrap{position:relative}
+.an-selwrap svg{position:absolute;right:10px;top:10px;width:18px;height:18px;pointer-events:none;color:#222}
+.scr--search .scr-foot{padding-top:10px}
+.scr--search .an-link{padding-top:10px}
+
+/* loader */
+.scr--load{background:linear-gradient(180deg,var(--an-tour1),var(--an-tour2) 50%,var(--an-bg))}
+.an-loadwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding-bottom:30px}
+.an-spin{width:92px;height:92px;position:relative;margin-bottom:26px}
+.an-spin svg{position:absolute;inset:0;width:100%;height:100%}
+.an-spin .ring{animation:spin 1.6s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.an-load-h{font-size:21px;font-weight:600;letter-spacing:-.012em;color:#222;text-align:center;margin:0 10px 22px;line-height:1.3}
+.an-lsteps{width:100%;max-width:310px;display:flex;flex-direction:column;gap:13px;margin-bottom:28px}
+.an-ls{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:500;color:rgba(34,34,34,.42);transition:.35s;line-height:1.3}
+.an-ls.on{color:#222}
+.an-ls .d{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid rgba(34,34,34,.25);display:grid;place-items:center;transition:.35s}
+.an-ls.on .d{background:var(--an-green);border-color:var(--an-green)}
+.an-ls .d svg{width:12px;height:12px;stroke:#fff;stroke-width:3.2;fill:none;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+.an-ls.on .d svg{opacity:1}
+.an-quote{width:100%;max-width:320px;background:#fff;border-radius:12px;padding:15px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.an-quote .st{color:#E9A21B;font-size:13px;letter-spacing:2px}
+.an-quote p{font-size:13.5px;line-height:1.5;color:#2A2A2A;margin-top:4px}
+.an-quote b{display:block;margin-top:7px;font-size:12px;font-weight:600;color:var(--an-muted)}
+
+/* payoff */
+.an-tree{background:var(--an-card);border-radius:var(--r-media);padding:12px 12px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.an-node{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E4E1DC;border-radius:8px;padding:6px 10px;position:relative}
+.an-node img,.an-node .av{width:34px;height:34px;border-radius:50%;flex:none;display:block}
+.an-node .av{background:#E7E5E1;display:grid;place-items:center;color:#8B8883}
+.an-node .av svg{width:22px;height:22px}
+.an-node b{display:block;font-size:14.5px;font-weight:600;color:var(--an-ink)}
+.an-node span{display:block;font-size:12.5px;color:var(--an-muted);margin-top:2px}
+.an-node.hl{border:2px solid var(--an-blue);padding:5px 9px}
+.an-node>div{flex:1;min-width:0}
+.an-node .new{flex:none;align-self:flex-start;font:600 10.5px/1 'Inter',sans-serif;color:var(--an-green);
+  background:var(--an-col);border-radius:10px;padding:5px 7px}
+.an-line{width:1.5px;height:10px;background:#CFCBC5;margin:0 0 0 31px}
+.an-lab{font-size:11.5px;font-weight:700;letter-spacing:.07em;color:var(--an-muted);margin:14px 0 9px;text-transform:uppercase}
+.an-labsub{font-size:13.5px;color:var(--an-txt);margin-bottom:8px}
+.an-recs{display:flex;flex-direction:column;gap:6px}
+.an-rec{display:flex;align-items:center;gap:12px;width:100%;text-align:left;height:40px;padding:0 13px;border:1px solid var(--an-tile);border-radius:8px;
+  font:400 14px/1 'Inter',sans-serif;color:var(--an-ink);background:transparent;transition:.15s}
+.an-rec .c{width:18px;height:18px;border-radius:50%;border:1.5px solid #6E6C69;flex:none;display:grid;place-items:center}
+.an-rec .c i{width:9px;height:9px;border-radius:50%;background:var(--an-blue);opacity:0}
+.an-rec.on{border:2px solid var(--an-blue);background:var(--an-sel);padding:0 12px;font-weight:600}
+.an-rec.on .c{border-color:var(--an-blue)} .an-rec.on .c i{opacity:1}
+.an-lock{display:flex;gap:11px;align-items:flex-start;margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--an-txt)}
+.an-lock svg{width:17px;height:17px;flex:none;stroke:var(--an-green);stroke-width:2;fill:none;margin-top:1px}
+
+/* paywall — their photo hero + white comparison sheet */
+.scr--pay{background:#272727}
+.scr--pay .scr-body{padding:0;display:flex;flex-direction:column}
+.scr--pay .an-payhero{flex:none}
+.scr--pay .an-sheet{flex:1 0 auto}
+.an-payhero{position:relative;height:338px;overflow:hidden}
+.an-payhero img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.an-payhero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(180deg,rgba(39,39,39,0),rgba(39,39,39,.9))}
+.an-payh{position:absolute;left:22px;right:22px;top:136px;z-index:2;font-size:25px;line-height:1.28;font-weight:600;letter-spacing:-.012em;color:#fff;
+  text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.an-proof{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font:500 12.5px/1.3 'Inter',sans-serif;color:rgba(255,255,255,.92)}
+.an-proof .st{color:#F2C14E;letter-spacing:1px}
+.an-proof i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.6)}
+.an-skip{position:absolute;right:18px;top:54px;z-index:5;font:600 14px/1 'Inter',sans-serif;color:var(--an-sky);padding:6px 4px}
+.an-sheet{background:#fff;border-radius:22px 22px 0 0;margin-top:-18px;position:relative;z-index:3;padding:20px 20px 4px}
+.an-sheet h3{font-size:14.5px;line-height:1.35;font-weight:600;color:#141414}
+.an-cmp{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px;color:#1A1A1A}
+.an-cmp th{font-weight:600;font-size:13px;padding:8px 0 9px;text-align:center}
+.an-cmp th:first-child{text-align:left}
+.an-cmp td{padding:9px 0;border-top:1px solid #E4E2DF;text-align:center}
+.an-cmp td:first-child{text-align:left}
+.an-cmp .col{background:var(--an-col);width:104px}
+.an-cmp tr:first-child .col{border-radius:8px 8px 0 0}
+.an-cmp tr:last-child .col{border-radius:0 0 8px 8px}
+.an-cmp .ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--an-green)}
+.an-cmp .ok svg{width:11px;height:11px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.an-cmp .no{color:#AAA7A2}
+.an-cmp tr.hl td:first-child{font-weight:600}
+.scr--pay .scr-foot{background:#fff;padding:8px 20px 28px}
+.an-paynote{font-size:12.5px;line-height:1.4;color:var(--an-txt);text-align:center;margin:0 0 9px}
+.an-paynote b{color:#141414;font-weight:600}
+
+/* offer — "Just this record", their own one-off SKU */
+.scr--offer{background:var(--an-bg)}
+.an-x{position:absolute;right:16px;top:52px;z-index:5;width:42px;height:42px;border-radius:50%;background:#FBF8F5;border:1px solid #DDD8D2;display:grid;place-items:center;color:#222}
+.an-x svg{width:18px;height:18px}
+.an-ohero{background:linear-gradient(180deg,var(--an-tour1),var(--an-tour2));margin:0 -16px;padding:62px 16px 0;border-radius:0 0 22px 22px;overflow:hidden}
+.an-ohero img{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto}
+.an-oh{font-size:24px;line-height:1.22;font-weight:700;letter-spacing:-.018em;text-align:center;color:var(--an-ink);margin-top:18px}
+.an-osub{font-size:14px;line-height:1.45;color:var(--an-txt);text-align:center;margin:6px 6px 0}
+.an-opts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.an-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--an-tile);border-radius:10px;padding:12px 14px}
+.an-opt.on{border:2px solid var(--an-blue);background:var(--an-sel);padding:11px 13px}
+.an-opt .t{display:block;font-size:15px;font-weight:600;color:var(--an-ink)}
+.an-opt .s{display:block;font-size:12.5px;color:var(--an-muted);margin-top:3px}
+.an-opt .p{font-size:17px;font-weight:700;color:var(--an-ink);white-space:nowrap}
+.an-opt .c{width:20px;height:20px;border-radius:50%;border:1.5px solid #6E6C69;flex:none;display:grid;place-items:center;margin-right:2px}
+.an-opt .c i{width:10px;height:10px;border-radius:50%;background:var(--an-blue);opacity:0}
+.an-opt.on .c{border-color:var(--an-blue)} .an-opt.on .c i{opacity:1}
+.an-opt .l{display:flex;align-items:center;gap:12px}
+
+/* sign-up (moved after the paywall) */
+.an-or{display:flex;align-items:center;gap:12px;margin:16px 0 12px;font-size:13px;color:#555}
+.an-or::before,.an-or::after{content:'';flex:1;height:1px;background:#CFCCC8}
+.an-signh{font-size:14.5px;font-weight:600;margin:4px 0 0}
+.an-cons{display:flex;gap:16px;align-items:flex-start;margin-top:18px;font-size:12px;line-height:1.45;color:#333}
+.an-cons .c{width:22px;height:22px;border-radius:50%;border:1.5px solid #6E6C69;flex:none;margin-top:1px}
+.an-cons a{color:var(--an-link);text-decoration:none}
+.an-saved{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E4E1DC;border-radius:8px;padding:9px 11px;margin-top:14px}
+.an-saved img{width:34px;height:34px;border-radius:50%;display:block}
+.an-saved div{font-size:12.5px;color:var(--an-muted);line-height:1.35}
+.an-saved div b{display:block;font-size:14px;color:var(--an-ink);font-weight:600}
+
+/* dark mode — an approximation: no dark frames were supplied */
+.phone-in.dark{--an-bg:#151514;--an-card:#222220;--an-card2:#1E1E1D;--an-ink:#F2F0ED;--an-txt:#C9C6C1;--an-muted:#9A968F;
+  --an-input:#2A2A28;--an-inputline:#5E5B57;--an-tile:#4A4844;--an-dis:#2C2B29;--an-dis-t:#6E6B66;--an-col:#1F3320;
+  --an-tour1:#1F2A21;--an-tour2:#1B221C;--an-mint:#1E2820;--an-sel:#17303D;--an-link:#7DC0E3;background:var(--an-bg)}
+.phone-in.dark .screenwrap{background:var(--an-bg)}
+.phone-in.dark .an-back,.phone-in.dark .an-pillbtn,.phone-in.dark .an-x{background:#232321;border-color:#3A3936;color:var(--an-ink)}
+.phone-in.dark .an-tour-h,.phone-in.dark .an-shead h2,.phone-in.dark .an-shead p,.phone-in.dark .an-load-h,.phone-in.dark .an-ls.on{color:var(--an-ink)}
+.phone-in.dark .an-ls{color:rgba(242,240,237,.4)}
+.phone-in.dark .an-ls .d{border-color:rgba(242,240,237,.3)}
+.phone-in.dark .an-dots i{background:#5A5C58} .phone-in.dark .an-dots i.on{background:#F2F0ED}
+.phone-in.dark .an-quote,.phone-in.dark .an-node,.phone-in.dark .an-opt,.phone-in.dark .an-saved{background:var(--an-card);border-color:#3A3936}
+.phone-in.dark .an-quote p{color:var(--an-ink)}
+.phone-in.dark .an-radios{border-color:#3A3936;background:var(--an-card2)}
+.phone-in.dark .an-radio+.an-radio{border-color:#333230}
+.phone-in.dark .an-radio .c,.phone-in.dark .an-rec .c,.phone-in.dark .an-opt .c,.phone-in.dark .an-cons .c{border-color:#8A8781}
+.phone-in.dark .an-flab,.phone-in.dark .an-selwrap svg,.phone-in.dark .an-cons{color:var(--an-txt)}
+.phone-in.dark .an-sheet,.phone-in.dark .scr--pay .scr-foot{background:#1C1C1B}
+.phone-in.dark .an-sheet h3,.phone-in.dark .an-cmp,.phone-in.dark .an-paynote b{color:var(--an-ink)}
+.phone-in.dark .an-cmp td{border-color:#33322F}
+.phone-in.dark .an-tour-img,.phone-in.dark .an-shead img,.phone-in.dark .an-ohero img{filter:brightness(.82) saturate(.9)}
+.phone-in.dark .an-node .av{background:#2E2D2A}
+.phone-in.dark .an-shead img{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent);opacity:.9}
+.phone-in.dark .an-or{color:var(--an-txt)} .phone-in.dark .an-or::before,.phone-in.dark .an-or::after{background:#3A3936}
+.phone-in.dark .an-btn.black{background:#F2F0ED;color:#111}
+
+/* prototype toolbar, walkthrough, QR */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.seg{display:inline-flex;align-items:center;background:#fff;border:1px solid #E3DFDA;border-radius:20px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;border-radius:16px;font:600 12px/1 'Inter',sans-serif;color:var(--ink2);transition:.14s}
+.seg button.on{background:var(--ink);color:#fff}
+.demo-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;background:var(--accent);color:#fff;
+  font:700 12px/1 'Inter',sans-serif}
+.demo-cap{width:390px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px 14px 12px;
+  display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(31,31,31,.07)}
+.demo-cap .bar{position:absolute;left:0;top:0;right:0;height:3px;background:#EEEBE7}
+.demo-cap .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.demo-cap p{flex:1;font-size:13.5px;line-height:1.45;color:var(--ink);margin:0;font-weight:500}
+.demo-cap button{font:700 12px/1 'Inter',sans-serif;color:var(--ink2);padding:7px 10px;border-radius:12px;border:1px solid #E3DFDA;flex:none}
+.finger{position:absolute;z-index:90;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(31,31,31,.26);
+  border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;left:50%;top:60%;
+  transition:left .32s cubic-bezier(.4,0,.2,1),top .32s cubic-bezier(.4,0,.2,1),opacity .2s,transform .15s}
+.finger.show{opacity:1}
+.finger.press{transform:scale(.78);background:rgba(31,31,31,.4)}
+.qr{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:10px 16px 10px 10px;text-align:left}
+.qr img{width:135px;height:135px;display:block;image-rendering:pixelated;border-radius:6px}
+.qr span{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.qr b{display:block;color:var(--ink);font-size:13.5px}
+@media(max-width:1080px){.qr{display:none}}
+
+#view-proto .tools{order:0} #view-proto .demo-cap{order:1} #view-proto .phone{order:2} #view-proto .chips{order:3}
+#view-proto .chiphint{order:4} #view-proto .qr{order:5}
+.cta-row .qr{order:2}
+/* on a phone: the prototype is the screen */
+@media(max-width:500px){
+  #view-proto .phonecol{padding:0 0 28px;gap:14px}
+  #view-proto .phone{width:100vw;height:calc(100svh - 58px);min-height:640px;border:0;border-radius:0;box-shadow:none;order:1}
+  #view-proto .phone-in{border-radius:0}
+  #view-proto .island,#view-proto .sbar,#view-proto .homebar{display:none}
+  #view-proto .scr-top{padding-top:16px}
+  #view-proto .scr-foot{padding-bottom:18px}
+  #view-proto .an-wimg{top:0}
+  #view-proto .an-tour-k{margin-top:30px}
+  #view-proto .scr--search .an-shead{padding-top:16px}
+  #view-proto .an-shead img{top:0}
+  #view-proto .an-skip{top:14px}
+  #view-proto .an-x{top:12px}
+  #view-proto .an-ohero{padding-top:22px}
+  #view-proto .scr--pay .scr-foot{padding-bottom:16px}
+  #view-proto .tools{order:3;padding:0 12px}
+  #view-proto .demo-cap{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-width:none;z-index:95}
+  #view-proto .chips{order:4;padding:0 12px}
+  #view-proto .chiphint{order:5}
+}
+
+/* overview: walkthrough button */
+.herobtns{display:flex;justify-content:center;margin-top:30px}
+.ghostbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair2);color:var(--ink);font-size:14px;
+  font-weight:700;padding:9px 20px 9px 9px;border-radius:30px;box-shadow:0 2px 12px rgba(31,31,31,.06);transition:.16s}
+.ghostbtn:hover{box-shadow:0 4px 18px rgba(31,31,31,.1)}
+.ghostbtn .pl{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ghostbtn .pl svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:470px;margin:0 auto}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid #E3DFDA;background:#fff;
+  font:600 12px/1 'Inter',sans-serif;color:var(--ink2);transition:.14s}
+.chip:hover{color:var(--ink);border-color:#CDC8C2}
+.chip.offer{border-style:dashed;border-color:var(--accent);color:var(--accent-lift)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;border-style:solid}
+.chiphint{text-align:center;font-size:11px;color:var(--ink3);margin:0;max-width:430px}
+
+/* ============ the short panel ============ */
+.pn{padding:30px 30px 60px}
+.pn-n{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.pn-n.ctx{color:var(--panel-muted)}
+.pn-t{font-size:23px;line-height:1.18;font-weight:700;letter-spacing:-.028em;margin:8px 0 0;color:var(--panel-ink)}
+.pn-hyp{font-size:15px;line-height:1.62;color:#2E2D2B;margin:16px 0 0}
+.pn-hyp b{font-weight:700;color:var(--panel-ink)}
+.pn-out{margin-top:22px;border-top:1px solid var(--panel-line);padding-top:18px}
+.pn-out .lab{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--panel-muted)}
+.pn-out .v{font-size:31px;font-weight:700;letter-spacing:-.035em;color:var(--accent-ink);margin-top:7px;line-height:1}
+.pn-kept{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--panel-muted)}
+.pn-kept b{color:#2E2D2B;font-weight:700}
+.pn-foot{font-size:11.5px;line-height:1.55;color:var(--panel-muted);border-top:1px solid var(--panel-line);
+  padding-top:14px;margin-top:26px}
+.pn-sep{height:1px;background:var(--panel-line);margin:26px 0}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <span class="mk"><img src="img/icon.jpg" alt="Ancestry"></span>
+      <b>Growth Audit</b><span>· Ancestry</span>
+    </div>
+    <div class="nav-links">
+      <button class="on" data-view="over">Overview</button>
+      <button data-view="proto">Prototype</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Growth Audit · November 2026</div>
+    <h1>Ancestry</h1>
+    <p class="lede">Five ideas to unlock more revenue from the traffic you already have.</p>
+    <div class="meta">Prepared by <b>Adapty</b> · based on your live iOS flow and your App Store listing</div>
+    <div class="herobtns"><button class="ghostbtn" data-demo><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>Watch the 30-second walkthrough</button></div>
+    <div class="stats">
+      <div class="stat"><b>30,000+</b><span>apps run subscriptions<br>on Adapty</span></div>
+      <div class="stat"><b>5</b><span>ideas, each rebuilt<br>as a working screen</span></div>
+      <div class="stat"><b>0</b><span>design changes<br>to your art direction</span></div>
+    </div>
+
+    <div class="fb">
+      <div class="fb-k">Built in Adapty Flow Builder</div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Millions of dollars</b> in subscription revenue pass through Flow Builder every month.</p>
+      </div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Nearly 500 apps</b> actively build their paywalls and onboarding in it — plenty of them past $100K MRR.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">What this is</div>
+    <h2>We opened Ancestry the way a new user does, then rebuilt the parts we think are leaving money on the table.</h2>
+    <p class="body">Adapty powers subscriptions for <b>30,000+ apps</b>, so we get to see what actually moves conversion and ARPU across the market rather than inside one app. We pointed that at Ancestry: installed the iOS app, went through the first screens, read your App Store listing and your membership page, and looked for gaps between what you already have and what you currently show people.</p>
+    <p class="body">What follows is five ideas — not fifteen. Each one is a hypothesis you can A/B test, and each one is built into a clickable prototype so you can see it rather than imagine it. <b>The prototype uses your design, not ours.</b></p>
+
+    <div class="notes">
+      <div class="note">
+        <h4>We did not redesign your app</h4>
+        <p>Every screen in the prototype is yours — your black-and-white photography, your outlined option rows, your green tour, your grandparent search, your Free vs free-trial table. Only the order changed, plus a few things you already own but do not show at the right moment. This is not a design pitch.</p>
+      </div>
+      <div class="note">
+        <h4>You may have tested some of this</h4>
+        <p>We are working from the outside, so we cannot see your experiment history. If one of these is something you have already run, tell us — we will go deeper on the rest rather than repeat it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">The five ideas</div>
+    <h2>Ranked by what we would test first.</h2>
+    <p class="body">Each one links straight to the screen in the prototype.</p>
+
+    <div class="ideas">
+      <button class="idea" data-jump="search">
+        <span class="no">01</span>
+        <span>
+          <h3>Let them search before the paywall</h3>
+          <p>Today the 14-day trial paywall is the fifth screen, straight after “How would you like to get started?”. Your tour and your grandparent search — the part that shows what Ancestry can find — only come after it. Swap them, and read the grandparent back while the search runs.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="account">
+        <span class="no">02</span>
+        <span>
+          <h3>Ask for the account after the paywall</h3>
+          <p>Get started opens Sign up: Apple, Google or email, then a second screen for a name and two consent boxes. That is two screens of paperwork before anyone has seen a record. Ask once they have a grandparent worth saving.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +8% · ARPU +17%</b><span>to purchase · per install</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">03</span>
+        <span>
+          <h3>Name their grandparent on the paywall</h3>
+          <p>“Build your tree faster with a free trial” is the same line for everyone, including someone who came to register a DNA kit. Once you know they are looking for Margaret on their mother’s side, the headline can say so.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +15–20%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="offer">
+        <span class="no">04</span>
+        <span>
+          <h3>Catch the Skip with “Just this record”</h3>
+          <p>Skip on the paywall goes straight to the free app. Your App Store listing already sells “Just this record” for $1.99 — a real second chance for someone who is not ready for a membership yet.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>second chance</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">05</span>
+        <span>
+          <h3>Put your 4.8 from 668K ratings on the paywall</h3>
+          <p>Your App Store rating and Apple’s “Apps We Love” feature appear nowhere in the flow. One line under the headline, at the moment people decide, costs nothing to add.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+    </div>
+
+    <div class="band">
+      <div class="txt">
+        <div class="lab">Potential outcome</div>
+        <p>Run together, these five move the same funnel at three points — what people have seen before the price, what the paywall says to them, and what happens when they tap Skip.</p>
+      </div>
+      <div class="nums">
+        <div><b>+25%</b><span>CR to purchase</span></div>
+        <div><b>+30%</b><span>ARPU</span></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <div class="qr"><img src="img/qr.svg" alt="QR code for the prototype"><span><b>Or open it on your phone</b>Scan to try the flow in your hand.</span></div>
+      <button class="bigbtn" data-view="proto">Open the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="wrap">
+    Impact ranges are Adapty's expected effect from teardowns and A/B tests across subscription apps — not measured lift for Ancestry. Every price, rating, quote and feature line here and in the prototype comes from Ancestry's own App Store listing, website and in-app screens. The grandparent’s name is an example answer.
+  </div>
+</div>
+</div><!-- /view-over -->
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-proto">
+<div class="stage">
+  <div class="phonecol">
+    <div class="tools" id="tools">
+      <div class="seg" id="segTheme"><button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></div>
+      <button class="demo-btn" id="demoBtn"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>30-sec walkthrough</button>
+    </div>
+    <div class="phone">
+      <div class="phone-in" id="phoneIn">
+        <div class="island"></div>
+        <div class="sbar" id="sbar">
+          <span>9:41</span>
+          <span class="glyphs">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 10.5 5.6 7.9a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-5.6a6.4 6.4 0 0 0-4.5 1.9L1.7 4.9a9 9 0 0 1 12.6 0l-1.8 1.9A6.4 6.4 0 0 0 8 4.9Z"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.8" fill="currentColor"/><path d="M22.3 4.1v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="homebar" id="homebar"></div>
+        <div class="finger" id="finger"></div>
+        <div class="screenwrap">
+
+<!-- WELCOME -->
+<section class="scr scr--welcome" data-id="welcome" data-light="1">
+  <div class="an-wimg"><img src="img/welcome.jpg" alt="Ancestry — The World's Largest Genealogical Database"></div>
+  <div class="scr-top" style="padding:0"></div>
+  <div class="scr-body"></div>
+  <div class="scr-foot">
+    <button class="an-wbtn" id="welCta" data-go="goal">Get started</button>
+    <button class="an-wbtn ghost" data-go="account">I already have an account</button>
+    <div class="an-wlang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c3 .5 5 2 5.5 4.5s-1 4 1 6M14 3.5c-1 2-1 3.5.5 4.5s3.5 0 5.5 1.5M12.5 21c.5-2 2-3.5 4-4s3-1.5 3.5-3"/></svg>English</div>
+  </div>
+</section>
+
+<!-- GOAL -->
+<section class="scr" data-id="goal">
+  <div class="scr-top">
+    <h2 class="an-h" style="margin-top:36px">How would you like to get started?</h2>
+    <p class="an-sub">Select one.</p>
+  </div>
+  <div class="scr-body"><div class="an-tiles" id="goalList"></div></div>
+  <div class="scr-foot"><button class="an-btn" id="goalBtn" data-go="tour">Continue</button></div>
+</section>
+
+<!-- TOUR (their four-card carousel, now before the price) -->
+<section class="scr scr--tour" data-id="tour">
+  <div class="scr-top" style="padding-top:44px"></div>
+  <div class="scr-body dock">
+    <p class="an-tour-k" id="tourK"></p>
+    <h2 class="an-tour-h" id="tourH"></h2>
+    <img class="an-tour-img" id="tourImg" src="img/tour0.png" alt="">
+    <div class="an-dots" id="tourDots"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="scr-foot"><button class="an-btn tour" id="tourBtn">Next</button></div>
+</section>
+
+<!-- GRANDPARENT SEARCH (their screen, now before the price) -->
+<section class="scr scr--search" data-id="search">
+  <div class="scr-body">
+    <div class="an-shead">
+      <img src="img/grands.png" alt="">
+      <h2>Search for a grandparent</h2>
+      <p>People 75+ are easiest to find. Start with the grandparent you know the most about.</p>
+    </div>
+    <div class="an-scard">
+      <div class="an-radios" id="gpList">
+        <button class="an-radio" data-v="gm"><span class="c"><i></i></span><img src="img/av-gm.png" alt="">Grandmother</button>
+        <button class="an-radio" data-v="gf"><span class="c"><i></i></span><img src="img/av-gf.png" alt="">Grandfather</button>
+      </div>
+      <label class="an-flab" for="side">Side of the family</label>
+      <div class="an-selwrap">
+        <select class="an-input" id="side"><option value="">Select</option><option value="m">Mother's side</option><option value="f">Father's side</option></select>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <label class="an-flab" for="fn">First name</label>
+      <input class="an-input" id="fn" placeholder="First name" autocomplete="off">
+      <label class="an-flab" for="ln">Last name</label>
+      <input class="an-input" id="ln" placeholder="Last name" autocomplete="off">
+    </div>
+    <div style="height:8px"></div>
+  </div>
+  <div class="scr-foot">
+    <button class="an-btn" id="searchBtn" data-go="loader">Search</button>
+    <button class="an-link" type="button">Search for parents instead</button>
+  </div>
+</section>
+
+<!-- LOADER -->
+<section class="scr scr--load" data-id="loader">
+  <div class="scr-top" style="padding-top:0"></div>
+  <div class="scr-body">
+    <div class="an-loadwrap">
+      <div class="an-spin">
+        <svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgba(74,134,36,.18)" stroke-width="5"/></svg>
+        <svg viewBox="0 0 92 92" class="ring"><circle cx="46" cy="46" r="40" fill="none" stroke="#4A8624" stroke-width="5" stroke-linecap="round" stroke-dasharray="70 182"/></svg>
+        <img src="img/icon.jpg" alt="" style="position:absolute;left:26px;top:26px;width:40px;height:40px;border-radius:10px">
+      </div>
+      <h2 class="an-load-h" id="loadH"></h2>
+      <div class="an-lsteps" id="loadSteps">
+        <div class="an-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+        <div class="an-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+        <div class="an-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+        <div class="an-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+      </div>
+      <div class="an-quote">
+        <div class="st">★★★★★</div>
+        <p>“I have now traced my family tree back to the 1100’s on every single line on my tree.”</p>
+        <b>— John McClain Sr, App Store review</b>
+      </div>
+    </div>
+  </div>
+  <div class="scr-foot"></div>
+</section>
+
+<!-- PAYOFF -->
+<section class="scr" data-id="payoff">
+  <div class="scr-top">
+    <div class="an-topnav"><button class="an-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+    <h2 class="an-h" style="margin-top:14px;font-size:25px" id="poH"></h2>
+  </div>
+  <div class="scr-body">
+    <div class="an-tree">
+      <div class="an-node hl"><img id="poAv" src="img/av-gm.png" alt=""><div><b id="poName"></b><span id="poRole"></span></div><em class="new" style="font-style:normal">New on your tree</em></div>
+      <div class="an-line"></div>
+      <div class="an-node"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><div><b id="poParent"></b><span>Parent</span></div></div>
+      <div class="an-line"></div>
+      <div class="an-node"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><div><b>You</b><span>Home person</span></div></div>
+    </div>
+    <div class="an-lab" id="poLab"></div>
+    <div class="an-recs" id="recList"></div>
+    <div class="an-lock">
+      <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span>Your tree and 4 billion free records stay free. The full 50+ billion records come with a free trial or a membership.</span>
+    </div>
+    <div style="height:10px"></div>
+  </div>
+  <div class="scr-foot"><button class="an-btn" data-go="paywall">Continue</button></div>
+</section>
+
+<!-- PAYWALL -->
+<section class="scr scr--pay" data-id="paywall" data-light="1">
+  <button class="an-skip" id="paySkip">Skip</button>
+  <div class="scr-body">
+    <div class="an-payhero">
+      <img src="img/paywall.jpg" alt="">
+      <h2 class="an-payh" id="payH"></h2>
+      <div class="an-proof"><span class="st">★★★★★</span><span>4.8 · 668K ratings</span><i></i><span>Apps We Love</span></div>
+    </div>
+    <div class="an-sheet">
+      <h3>Get instant access to Ancestry's records and tools for 14 days</h3>
+      <table class="an-cmp">
+        <tr><th></th><th>Free</th><th class="col">With a free trial</th></tr>
+        <tr data-r="tree"><td>Build a family tree</td><td><span class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></td><td class="col"><span class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+        <tr data-r="ancestors"><td>Discover unknown ancestors</td><td class="no">—</td><td class="col"><span class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+        <tr data-r="yearbook"><td>Explore yearbook photos</td><td class="no">—</td><td class="col"><span class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+        <tr data-r="military"><td>View WWII draft cards</td><td class="no">—</td><td class="col"><span class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="scr-foot">
+    <p class="an-paynote" id="payNote"></p>
+    <button class="an-btn" id="payCta">Start a 14-day free trial</button>
+  </div>
+</section>
+
+<!-- OFFER ON SKIP -->
+<section class="scr scr--offer sheet" data-id="offer">
+  <button class="an-x" id="offClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="scr-body">
+    <div class="an-ohero"><img src="img/tour3.png" alt=""></div>
+    <h2 class="an-oh">Not ready for a membership?</h2>
+    <p class="an-osub" id="offSub"></p>
+    <div class="an-opts" id="offOpts">
+      <button class="an-opt on" data-v="record"><span class="l"><span class="c"><i></i></span><span><span class="t">Just this record</span><span class="s">One record, yours to keep · no subscription</span></span></span><span class="p">$1.99</span></button>
+      <button class="an-opt" data-v="trial"><span class="l"><span class="c"><i></i></span><span><span class="t">14-day free trial</span><span class="s">Every record and tool, then a membership</span></span></span><span class="p">Free</span></button>
+    </div>
+    <div style="height:10px"></div>
+  </div>
+  <div class="scr-foot"><button class="an-btn" id="offerCta"></button></div>
+</section>
+
+<!-- SIGN UP (moved after the paywall) -->
+<section class="scr" data-id="account">
+  <div class="scr-top">
+    <div class="an-topnav">
+      <button class="an-pillbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+      <span class="an-pillbtn lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c3 .5 5 2 5.5 4.5s-1 4 1 6M14 3.5c-1 2-1 3.5.5 4.5s3.5 0 5.5 1.5M12.5 21c.5-2 2-3.5 4-4s3-1.5 3.5-3"/></svg>English</span>
+    </div>
+    <h2 class="an-h" style="margin-top:20px">Sign up</h2>
+  </div>
+  <div class="scr-body">
+    <div class="an-saved"><img id="acAv" src="img/av-gm.png" alt=""><div><b id="acName"></b><span id="acSub"></span></div></div>
+    <button class="an-btn black" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.9-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6ZM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.2Z"/></svg>Continue with Apple</button>
+    <button class="an-btn black" style="margin-top:14px"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5Z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9.2l3.5-2.7Z"/><path fill="#EA4335" d="M12 6c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.8 9.3 6 12 6Z"/></svg>Continue with Google</button>
+    <div class="an-or">or</div>
+    <p class="an-signh">Create new account</p>
+    <label class="an-flab" for="em">Email*</label>
+    <input class="an-input" id="em" placeholder="Type in your email address" autocomplete="off">
+    <div class="an-cons"><span class="c"></span><span>Ancestry may contact you via email about their products and services. You can unsubscribe or customize your email settings at any time.</span></div>
+    <div class="an-cons"><span class="c"></span><span>I have read and agree to the <a>Terms and Conditions</a> and <a>Privacy Statement</a>.</span></div>
+    <div style="height:10px"></div>
+  </div>
+  <div class="scr-foot"><button class="an-btn" disabled>Continue</button></div>
+</section>
+
+        </div>
+      </div>
+    </div>
+    <div class="demo-cap hidden" id="demoCap"><div class="bar"><i id="demoProg"></i></div><p id="demoTxt"></p><button id="demoStop">Stop</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="chiphint">Jump to any screen — answers already filled in.</p>
+    <div class="qr"><img src="img/qr.svg" alt="QR code for this prototype"><span><b>Open it on your phone</b>Scan to try the flow in your hand.</span></div>
+  </div>
+  <div class="panelcol"><div class="pn" id="panel"></div></div>
+</div>
+</div><!-- /view-proto -->
+
+<script>
+/* ================= copy ================= */
+var GOALS = [
+  {k:'tree',   l:'Build a family tree',      h:'Build {n}’s branch of your tree faster with a free trial', ld:'Starting your family tree'},
+  {k:'dna',    l:'Register a DNA kit',       h:'Find {n}’s records while your DNA kit is on its way', ld:'Getting your tree ready for your DNA results'},
+  {k:'memories',l:'Preserve family memories',h:'Keep {n}’s story — and find more of it — with a free trial', ld:'Making room for {n}’s photos and stories'},
+  {k:'unsure', l:'Not sure',                 h:'Start with {n}’s story with a free trial', ld:'Lining up hints for your tree'}
+];
+var GOAL={}; GOALS.forEach(function(g){ GOAL[g.k]=g; });
+var TOUR = [
+  ['Welcome to Ancestry','Find your unknown ancestors and lost family stories'],
+  ['How it works','Give us a little info about your family so we can help you learn more'],
+  ['How it works','Discover new ancestors to see how far back your family goes'],
+  ['How it works','Get hints to help you learn your ancestor’s stories']
+];
+/* record types: the App Store listing's own list */
+var RECS = [
+  {k:'census',  l:'Census records',               p:'census records',               row:'ancestors'},
+  {k:'vital',   l:'Birth, marriage and death',    p:'birth, marriage and death records', row:'ancestors'},
+  {k:'immig',   l:'Immigration and passenger lists',p:'immigration records',        row:'ancestors'},
+  {k:'military',l:'Military records',             p:'military records',             row:'military'},
+  {k:'yearbook',l:'Yearbooks',                    p:'yearbook photos',              row:'yearbook'}
+];
+var REC={}; RECS.forEach(function(r){ REC[r.k]=r; });
+
+/* ================= state ================= */
+function defaults(){ return { theme:S0.theme, goal:'tree', slide:0, gp:'gm', side:'m', first:'Margaret', last:'Walsh', rec:'census', off:'record' }; }
+var S0 = {theme:'light'};
+var S = defaults();
+function nm(){ return (S.first||'').trim() || (S.gp==='gm'?'your grandmother':'your grandfather'); }
+function full(){ return ((S.first||'')+' '+(S.last||'')).trim() || nm(); }
+function t(s,v){ if(v) Object.keys(v).forEach(function(x){ s=s.split('{'+x+'}').join(v[x]); }); return s; }
+function cap1(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+/* ================= builders ================= */
+(function(){
+  var g=document.getElementById('goalList');
+  GOALS.forEach(function(o){ var b=document.createElement('button'); b.className='an-tile'; b.dataset.v=o.k; b.textContent=o.l;
+    b.addEventListener('click',function(){ S.goal=o.k; syncScreen(); }); g.appendChild(b); });
+  var r=document.getElementById('recList');
+  RECS.forEach(function(o){ var b=document.createElement('button'); b.className='an-rec'; b.dataset.v=o.k;
+    b.innerHTML='<span class="c"><i></i></span>'+o.l;
+    b.addEventListener('click',function(){ S.rec=o.k; syncScreen(); }); r.appendChild(b); });
+})();
+var fn=document.getElementById('fn'), ln=document.getElementById('ln'), side=document.getElementById('side');
+fn.addEventListener('input',function(){ S.first=fn.value; syncScreen(true); });
+ln.addEventListener('input',function(){ S.last=ln.value; syncScreen(true); });
+side.addEventListener('change',function(){ S.side=side.value; syncScreen(true); });
+document.querySelectorAll('#gpList .an-radio').forEach(function(b){ b.addEventListener('click',function(){ S.gp=b.dataset.v; syncScreen(); }); });
+document.querySelectorAll('#offOpts .an-opt').forEach(function(b){ b.addEventListener('click',function(){ S.off=b.dataset.v; syncScreen(); }); });
+
+/* ================= everything downstream reads S ================= */
+function syncScreen(fromInput){
+  document.querySelectorAll('#goalList .an-tile').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.goal); });
+  document.getElementById('goalBtn').disabled=!S.goal;
+
+  /* tour */
+  var sl=TOUR[S.slide];
+  document.getElementById('tourK').textContent=sl[0];
+  document.getElementById('tourH').textContent=sl[1];
+  document.getElementById('tourImg').src='img/tour'+S.slide+'.png';
+  document.querySelectorAll('#tourDots i').forEach(function(d,i){ d.classList.toggle('on',i===S.slide); });
+  document.getElementById('tourBtn').textContent = S.slide<3 ? 'Next' : 'Continue';
+
+  /* search */
+  document.querySelectorAll('#gpList .an-radio').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.gp); });
+  if(!fromInput){ fn.value=S.first; ln.value=S.last; side.value=S.side; }
+  document.getElementById('searchBtn').disabled = !(S.gp && S.side && (S.first||'').trim() && (S.last||'').trim());
+
+  var g=GOAL[S.goal], n=nm(), rel=S.gp==='gm'?'Grandmother':'Grandfather';
+  var sideTxt = S.side==='f' ? 'father’s side' : 'mother’s side';
+  var av = S.gp==='gm' ? 'img/av-gm.png' : 'img/av-gf.png';
+
+  /* loader reads every answer back */
+  document.getElementById('loadH').textContent='Searching for '+full();
+  var st=document.querySelectorAll('#loadSteps .an-ls .t');
+  st[0].textContent='Looking through 50+ billion historical records';
+  st[1].textContent='Checking census, marriage and immigration records';
+  st[2].textContent='Adding '+n+' to your '+sideTxt;
+  st[3].textContent=t(g.ld,{n:n});
+
+  /* payoff */
+  document.getElementById('poH').textContent=cap1(n)+'’s branch is started';
+  document.getElementById('poAv').src=av; document.getElementById('acAv').src=av;
+  document.getElementById('poName').textContent=full();
+  document.getElementById('poRole').textContent=rel+' · '+cap1(sideTxt);
+  document.getElementById('poParent').textContent = S.side==='f' ? 'Your father' : 'Your mother';
+  document.getElementById('poLab').textContent='Where '+(S.gp==='gm'?'her':'his')+' story could be · pick one';
+  document.querySelectorAll('#recList .an-rec').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.rec); });
+
+  /* paywall: their headline shape, naming the grandparent and the goal */
+  document.getElementById('payH').textContent=t(g.h,{n:n});
+  var r=REC[S.rec];
+  document.querySelectorAll('.an-cmp tr[data-r]').forEach(function(tr){ tr.classList.toggle('hl', tr.dataset.r===r.row); });
+  document.getElementById('payNote').innerHTML='Includes '+r.p+' — part of the 50+ billion. <b>Search '+n+' free for 14 days.</b>';
+
+  /* offer */
+  document.querySelectorAll('#offOpts .an-opt').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.off); });
+  document.getElementById('offSub').textContent='Start with one. When you find the '+r.p.replace(/ records$/,' record').replace(/ photos$/,' photo').replace(/ lists$/,'')+' about '+n+' you want most, open just that one.';
+  document.getElementById('offerCta').textContent = S.off==='record' ? 'Open just one record — $1.99' : 'Start a 14-day free trial';
+
+  /* sign-up, now with something to save */
+  document.getElementById('acName').textContent=full();
+  document.getElementById('acSub').textContent='Sign up to save '+n+' and your search to your tree';
+}
+
+/* ================= router ================= */
+var ORDER=['welcome','goal','tour','search','loader','payoff','paywall','offer','account'];
+var LABEL={welcome:'Welcome',goal:'Goal',tour:'Tour',search:'Grandparent',loader:'Loader',payoff:'Payoff',paywall:'Paywall',offer:'Offer on Skip',account:'Sign up'};
+var scr={}, hist=[], cur='welcome', loadTimers=[];
+document.querySelectorAll('.scr').forEach(function(s){ scr[s.dataset.id]=s; });
+
+function chrome(){ var dark=S.theme==='dark', l=dark || !!scr[cur].dataset.light;
+  document.getElementById('sbar').classList.toggle('light',l); document.getElementById('homebar').classList.toggle('light',dark || cur==='welcome'); }
+function enter(id){ chrome(); paintChips(); paintPanel(); clearLoad(); if(id==='loader') runLoader(); }
+function go(id,opts){
+  opts=opts||{}; if(id===cur) return;
+  var from=scr[cur], to=scr[id];
+  if(!opts.back) hist.push(cur);
+  if(from){ from.classList.remove('is-active');
+    if(!to.classList.contains('sheet') && !from.classList.contains('sheet')) from.classList.add('is-past'); }
+  if(to.classList.contains('sheet')) from.classList.add('is-active');
+  Object.keys(scr).forEach(function(k){ if(k!==id&&k!==cur) scr[k].classList.remove('is-active'); });
+  to.classList.remove('is-past'); to.classList.add('is-active');
+  cur=id; enter(id);
+}
+function back(){
+  if(!hist.length) return;
+  var prev=hist.pop();
+  scr[cur].classList.remove('is-active');
+  scr[prev].classList.remove('is-past'); scr[prev].classList.add('is-active');
+  cur=prev; enter(prev);
+}
+function jump(id){
+  var i=ORDER.indexOf(id);
+  Object.keys(scr).forEach(function(k){ scr[k].classList.add('nofx'); scr[k].classList.remove('is-active','is-past'); });
+  hist=ORDER.slice(0,i<0?0:i);
+  if(id==='offer') scr.paywall.classList.add('is-active');
+  if(id==='tour') S.slide=0;
+  scr[id].classList.add('is-active'); cur=id;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    Object.keys(scr).forEach(function(k){ scr[k].classList.remove('nofx'); }); }); });
+  syncScreen(); enter(id);
+}
+function paintChips(){
+  var c=document.getElementById('chips');
+  if(!c.children.length){
+    ORDER.forEach(function(id){
+      var b=document.createElement('button'); b.className='chip'+(id==='offer'?' offer':''); b.textContent=LABEL[id];
+      b.dataset.id=id; b.onclick=function(){ stopDemo(); jump(id); }; c.appendChild(b);
+    });
+  }
+  c.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('on', b.dataset.id===cur); });
+}
+function clearLoad(){ loadTimers.forEach(clearTimeout); loadTimers=[]; }
+function runLoader(){
+  var k=demo.on?0.48:1;
+  var steps=document.querySelectorAll('#loadSteps .an-ls');
+  steps.forEach(function(s){ s.classList.remove('on'); });
+  steps.forEach(function(s,i){ loadTimers.push(setTimeout(function(){ s.classList.add('on'); },(600+i*900)*k)); });
+  loadTimers.push(setTimeout(function(){ if(cur==='loader') go('payoff'); },4800*k));
+}
+
+/* ================= wiring ================= */
+document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ if(!b.disabled) go(b.dataset.go); }); });
+document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click',back); });
+document.getElementById('tourBtn').addEventListener('click',function(){ if(S.slide<3){ S.slide++; syncScreen(); } else go('search'); });
+document.getElementById('paySkip').addEventListener('click',function(){ go('offer'); });
+document.getElementById('payCta').addEventListener('click',function(){ go('account'); });
+document.getElementById('offClose').addEventListener('click',function(){ go('account'); });
+document.getElementById('offerCta').addEventListener('click',function(){ go('account'); });
+
+function setSeg(id,attr,val){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on', b.dataset[attr]===val); }); }
+function setTheme(th){ S.theme=th; S0.theme=th; document.getElementById('phoneIn').classList.toggle('dark',th==='dark'); setSeg('segTheme','theme',th); chrome(); }
+document.querySelectorAll('#segTheme button').forEach(function(b){ b.addEventListener('click',function(){ setTheme(b.dataset.theme); }); });
+
+/* ================= the 30-second walkthrough ================= */
+var demo={tok:0,on:false,t0:0,iv:null}, finger=document.getElementById('finger'), phoneIn=document.getElementById('phoneIn');
+function W(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function cap(txt){ document.getElementById('demoTxt').textContent=txt; }
+async function tap(sel,tok){
+  if(demo.tok!==tok) throw 0;
+  var el=document.querySelector(sel); if(!el) return;
+  var r=el.getBoundingClientRect(), p=phoneIn.getBoundingClientRect(), z=p.width/phoneIn.offsetWidth||1;
+  finger.style.left=((r.left-p.left+r.width/2)/z)+'px'; finger.style.top=((r.top-p.top+r.height/2)/z)+'px';
+  finger.classList.add('show'); await W(380); if(demo.tok!==tok) throw 0;
+  finger.classList.add('press'); await W(120); finger.classList.remove('press'); el.click(); await W(160);
+  if(demo.tok!==tok) throw 0;
+}
+async function pause(ms,tok){ await W(ms); if(demo.tok!==tok) throw 0; }
+function startDemo(){
+  stopDemo(); var tok=++demo.tok; demo.on=true; demo.t0=Date.now();
+  var keep={theme:S.theme}; S=defaults(); S.theme=keep.theme; S.first='Margaret'; S.last='Walsh';
+  jump('welcome');
+  document.getElementById('demoCap').classList.remove('hidden');
+  demo.iv=setInterval(function(){ document.getElementById('demoProg').style.width=Math.min(100,(Date.now()-demo.t0)/290)+'%'; },200);
+  (async function(){
+    try{
+      cap('Get started goes straight to the first question — no sign-up yet.'); await pause(1500,tok);
+      await tap('#welCta',tok);
+      cap('Your own first question. Say they want to preserve family memories.'); await pause(600,tok);
+      await tap('#goalList [data-v=memories]',tok); await pause(350,tok); await tap('#goalBtn',tok);
+      cap('Your four-card tour now comes before any price.'); await pause(500,tok);
+      await tap('#tourBtn',tok); await pause(300,tok); await tap('#tourBtn',tok); await pause(300,tok); await tap('#tourBtn',tok); await pause(300,tok); await tap('#tourBtn',tok);
+      cap('Then your grandparent search — the moment Ancestry starts working for them.'); await pause(700,tok);
+      await tap('#gpList [data-v=gm]',tok); await pause(300,tok);
+      S.side='m'; syncScreen(); await pause(300,tok);
+      await tap('#searchBtn',tok);
+      cap('The search reads their answers back while it runs.'); await pause(2600,tok);
+      cap('The payoff: Margaret on their tree, and where her story could be.'); await pause(900,tok);
+      await tap('#recList [data-v=immig]',tok); await pause(800,tok);
+      await tap('[data-id=payoff] .scr-foot .an-btn',tok);
+      cap('Your paywall, now naming Margaret, with your 4.8 from 668K ratings.'); await pause(2300,tok);
+      cap('They tap Skip. Your own $1.99 “Just this record” catches them.'); await tap('#paySkip',tok); await pause(2200,tok);
+      cap('That is the flow. Sign-up now comes after this, with Margaret to save.');
+      finger.classList.remove('show'); await pause(2200,tok); stopDemo();
+    }catch(e){}
+  })();
+}
+function stopDemo(){ if(!demo.on) return; demo.tok++; demo.on=false; clearInterval(demo.iv); finger.classList.remove('show','press');
+  document.getElementById('demoCap').classList.add('hidden'); }
+document.getElementById('demoBtn').addEventListener('click',startDemo);
+document.getElementById('demoStop').addEventListener('click',stopDemo);
+phoneIn.addEventListener('pointerdown',function(e){ if(e.isTrusted && demo.on) stopDemo(); });
+</script>
+<script>
+/* ---- the short panel: hypothesis + potential outcome, nothing else ---- */
+var PANEL = {
+welcome:{n:2,t:'Ask for the account after the paywall',
+ hyp:'Try sending Get started straight to the first question, <b>because today it opens Sign up and then a second screen for a name and two consent boxes, before anyone has seen a record</b>.',
+ kept:'Your welcome screen untouched — the black-and-white photograph, the leaf, “The World’s Largest Genealogical Database”, both pill buttons and the language switch.',
+ out:'CR +8% · ARPU +17%'},
+goal:{n:3,t:'Name their grandparent on the paywall',
+ hyp:'Try letting this answer decide what the paywall says, <b>because today someone who came to register a DNA kit sees the same “Build your tree faster” as everyone else</b>. Pick another option and the paywall headline changes.',
+ kept:'Your question, your four options in your order, your outlined rows and your disabled-until-chosen Continue.',
+ out:'CR +15–20%'},
+tour:{n:1,t:'Let them search before the paywall',
+ hyp:'Try your four-card tour before the price, <b>because today it only appears after the 14-day trial paywall, so the paywall asks for a decision before Ancestry has explained what it finds</b>.',
+ kept:'Your four cards word for word, your green wash, your illustrations, your pager dots and your Next / Continue button.',
+ out:'CR +10–15%'},
+search:{n:1,t:'Let them search before the paywall',
+ hyp:'Try your grandparent search before the paywall, <b>because it is the moment Ancestry starts working for them — and every answer here is read back on the next three screens</b>. Change the name and watch the loader, the payoff and the paywall follow.',
+ kept:'Your screen — the illustration, “People 75+ are easiest to find”, the grandmother and grandfather rows with their avatars, side of the family, first and last name, “Search for parents instead”.',
+ out:'CR +10–15%'},
+loader:{n:1,t:'Let them search before the paywall',
+ hyp:'Try naming their grandparent, their side of the family and their goal while the search runs, <b>because a wait only pays off when something personal comes after it</b>. The review is a real one from your App Store page.',
+ kept:'Your tour’s green wash, your app icon and your green check.',
+ out:'CR +10–15%'},
+payoff:{n:1,t:'Let them search before the paywall',
+ hyp:'Try showing the grandparent on their tree before the price, <b>because it turns a search into something they already own</b>. The record types are the ones your App Store listing names; nothing here claims a record was found.',
+ kept:'Your tree-card style from the tour, your outlined rows and your blue Continue. The free-versus-paid line is from your App Store listing.',
+ out:'CR +10–15%'},
+paywall:{n:3,t:'Name their grandparent on the paywall',
+ hyp:'Try putting the grandparent and their goal in your headline, <b>because “Build your tree faster with a free trial” speaks to nobody in particular</b>. The record type they picked is highlighted in your own table.',
+ hyp2:'Try one line of proof under the headline, <b>because your 4.8 from 668K App Store ratings and Apple’s “Apps We Love” feature appear nowhere in the flow today</b>.',
+ n2:5, out2:'CR +10–15%',
+ kept:'Your photograph, your white sheet, your Free versus free-trial table with its green ticks and tinted column, “Start a 14-day free trial” and Skip.',
+ out:'CR +15–20%'},
+offer:{n:4,t:'Catch the Skip with “Just this record”',
+ hyp:'Try this when someone taps Skip, <b>because today Skip drops them into the free app — and your App Store listing already sells “Just this record” for $1.99</b>. A different product, not a discount, so nothing here is invented.',
+ kept:'Your hint illustration from the tour, your outlined option rows, your blue button. The free trial stays one tap away.',
+ out:'ARPU +10–15%'},
+account:{n:2,t:'Ask for the account after the paywall',
+ hyp:'Try asking for the account here, <b>because by now there is something to save — their grandparent and their search</b>. Apple sign-in still works for the purchase without an account.',
+ kept:'Your Sign up screen as it ships — Back and English pills, Apple and Google buttons, email, both consent lines.',
+ out:'CR +8% · ARPU +17%'}
+};
+function outBlock(lab,val){ return '<div class="pn-out"><div class="lab">'+lab+'</div><div class="v">'+val+'</div></div>'; }
+function paintPanel(){
+  var d=PANEL[cur]; if(!d) return;
+  var h='';
+  if(d.ctx){
+    h += '<div class="pn-n ctx">Context · no change proposed</div><h3 class="pn-t">'+d.t+'</h3><div class="pn-kept">'+d.kept+'</div>';
+  } else {
+    h += '<div class="pn-n">Idea '+d.n+' of 5</div><h3 class="pn-t">'+d.t+'</h3><p class="pn-hyp">'+d.hyp+'</p>'
+       + outBlock('Potential outcome · based on Adapty data', d.out);
+    if(d.hyp2){
+      h += '<div class="pn-sep"></div><div class="pn-n">Idea '+d.n2+' of 5</div><p class="pn-hyp" style="margin-top:12px">'+d.hyp2+'</p>'
+         + outBlock('Potential outcome · based on Adapty data', d.out2);
+    }
+    h += '<div class="pn-kept"><b>Your design, unchanged.</b> '+d.kept+'</div>';
+  }
+  h += '<div class="pn-foot">Ranges are Adapty’s expected effect from tests across 30,000+ subscription apps — not measured lift for Ancestry. '
+     + 'Prices, ratings, quotes and feature lines come from your own published material.</div>';
+  document.getElementById('panel').innerHTML = h;
+}
+
+/* ---- views, jumps from the overview ---- */
+function showView(v){
+  if(v!=='proto') stopDemo();
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('.nav-links button[data-view]').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.view); }); });
+document.querySelectorAll('.idea[data-jump]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); jump(b.dataset.jump); }); });
+document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); startDemo(); }); });
+
+scr.welcome.classList.add('is-active');
+syncScreen(); chrome(); paintChips(); paintPanel();
+if(/[?&]open=proto/.test(location.search)) showView('proto');
+</script>
+</body>
+</html>
